@@ -1,0 +1,123 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque-Variable.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("/assets/fonts/Satoshi-Variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0.1 0.018 260;
+    --foreground: 0.96 0.008 90;
+    --card: 0.14 0.022 260;
+    --card-foreground: 0.96 0.008 90;
+    --popover: 0.12 0.02 260;
+    --popover-foreground: 0.96 0.008 90;
+    --primary: 0.72 0.22 35;
+    --primary-foreground: 0.08 0.01 30;
+    --secondary: 0.19 0.03 265;
+    --secondary-foreground: 0.82 0.015 90;
+    --muted: 0.18 0.025 265;
+    --muted-foreground: 0.55 0.02 265;
+    --accent: 0.65 0.2 290;
+    --accent-foreground: 0.98 0.005 90;
+    --destructive: 0.58 0.22 27;
+    --destructive-foreground: 0.98 0.005 90;
+    --border: 0.22 0.028 265;
+    --input: 0.22 0.028 265;
+    --ring: 0.72 0.22 35;
+    --radius: 0.75rem;
+    --chart-1: 0.72 0.22 35;
+    --chart-2: 0.65 0.2 290;
+    --chart-3: 0.68 0.18 180;
+    --chart-4: 0.75 0.16 75;
+    --chart-5: 0.7 0.18 150;
+    --sidebar: 0.12 0.02 260;
+    --sidebar-foreground: 0.96 0.008 90;
+    --sidebar-primary: 0.72 0.22 35;
+    --sidebar-primary-foreground: 0.08 0.01 30;
+    --sidebar-accent: 0.19 0.03 265;
+    --sidebar-accent-foreground: 0.82 0.015 90;
+    --sidebar-border: 0.22 0.028 265;
+    --sidebar-ring: 0.72 0.22 35;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+}
+
+.masonry-grid {
+  column-count: 1;
+  column-gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .masonry-grid {
+    column-count: 2;
+  }
+}
+@media (min-width: 1024px) {
+  .masonry-grid {
+    column-count: 3;
+  }
+}
+@media (min-width: 1280px) {
+  .masonry-grid {
+    column-count: 4;
+  }
+}
+
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 1rem;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, oklch(0.72 0.22 35), oklch(0.65 0.2 290));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.mesh-bg {
+  background: radial-gradient(
+      ellipse at 20% 20%,
+      oklch(0.72 0.22 35 / 0.07) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 80% 80%,
+      oklch(0.65 0.2 290 / 0.07) 0%,
+      transparent 50%
+    ), oklch(0.1 0.018 260);
+}
